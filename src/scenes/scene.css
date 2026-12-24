@@ -1,0 +1,7 @@
+.fallback { width: 100%; height: 100%; display: grid; place-items: center; }
+.fallback svg { width: min(100%, 420px); height: auto; filter: drop-shadow(0 0 40px rgba(86,133,255,0.35)); }
+.fallback g { transform-origin: 200px 200px; }
+.fb-spin-a { animation: spin 40s linear infinite; }
+.fb-spin-b { animation: spin 22s linear infinite reverse; }
+.fb-spin-c { animation: spin 30s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }

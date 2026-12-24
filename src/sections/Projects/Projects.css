@@ -1,0 +1,47 @@
+.proj { display: grid; gap: 28px; margin-bottom: clamp(64px, 10vw, 140px); }
+.proj__info { display: grid; gap: 14px; align-content: start; }
+.proj__idx .outline { font-family: var(--font-display); font-size: 2.6rem; letter-spacing: -0.04em; }
+.proj__over { color: var(--text-2); max-width: 52ch; }
+.proj__role b { color: var(--ice); font-weight: 500; }
+.proj__links { display: flex; gap: 24px; margin-top: 6px; }
+.proj__links a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+
+/* FEATURE: big preview left, info right */
+.proj--feature { grid-template-columns: 1.7fr 1fr; align-items: end; gap: clamp(28px, 4vw, 64px); }
+/* SPLIT: two columns, the second is pushed down for a staggered rhythm */
+.proj-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); }
+.proj-split .proj:nth-child(2) { margin-top: clamp(40px, 9vw, 150px); }
+/* WIDE: info on the left over a wide panoramic preview */
+.proj--wide { grid-template-columns: 0.8fr 1.6fr; align-items: center; gap: clamp(28px, 4vw, 64px); }
+.proj--wide .proj__info { order: -1; }
+
+/* Preview frame */
+.pv { perspective: 1200px; border-radius: 16px; }
+.pv__frame { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--glass-border); background: var(--surface); box-shadow: 0 40px 80px -40px rgba(0,0,0,0.8), 0 0 0 1px rgba(86,133,255,0.05); transform: rotateY(-4deg) rotateX(2deg); transition: transform 0.8s var(--ease), box-shadow 0.8s; }
+.proj--wide .pv__frame, .proj--half:nth-child(2) .pv__frame { transform: rotateY(4deg) rotateX(2deg); }
+.pv:hover .pv__frame { transform: rotateY(0) rotateX(0) translateY(-6px); box-shadow: 0 50px 90px -40px rgba(59,130,246,0.45); }
+.pv__bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; background: rgba(16,39,70,0.8); border-bottom: 1px solid var(--glass-border); }
+.pv__bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--text-3); opacity: 0.6; }
+.pv__bar span { margin-left: 14px; font-size: 0.65rem; text-transform: none; }
+.pv__screen { aspect-ratio: 16 / 10; background: var(--bg-2); }
+.proj--wide .pv__screen { aspect-ratio: 21 / 9; }
+.pv__screen img { width: 100%; height: 100%; object-fit: cover; }
+/* diagonal glass reflection that drifts across on hover */
+.pv__sheen { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(169,201,255,0.12) 45%, transparent 60%); transform: translateX(-60%); transition: transform 1.2s var(--ease); }
+.pv:hover .pv__sheen { transform: translateX(60%); }
+/* Wireframe placeholders (4 variants so the placeholders don't all look the same) */
+.pv__wire { position: relative; width: 100%; height: 100%; display: grid; gap: 10px; padding: 18px; background: radial-gradient(500px 240px at 20% 0, rgba(86,133,255,0.2), transparent 70%), var(--bg-2); }
+.pv__wire b { border-radius: 8px; background: rgba(151,190,245,0.08); border: 1px solid rgba(151,190,245,0.1); }
+.pv__wire em { position: absolute; right: 16px; bottom: 12px; font-style: normal; font-size: 0.65rem; }
+.pv__wire--1 { grid-template: 18% 1fr 1fr / 1.4fr 1fr 1fr; } .pv__wire--1 b:nth-child(1) { grid-column: 1 / 4; } .pv__wire--1 b:nth-child(2) { grid-row: 2 / 4; } 
+.pv__wire--2 { grid-template: 1fr 1fr / 1fr 2fr; } .pv__wire--2 b:nth-child(1) { grid-row: 1 / 3; } .pv__wire--2 b:nth-child(4), .pv__wire--2 b:nth-child(5) { display: none; }
+.pv__wire--3 { grid-template: 1fr 1fr 1fr / 1fr 1fr; } .pv__wire--3 b:nth-child(1) { grid-column: 1 / 3; } .pv__wire--3 b:nth-child(5) { display: none; }
+.pv__wire--4 { grid-template: 1fr 1fr / 1fr 1fr 1fr 1fr; } .pv__wire--4 b:nth-child(1) { grid-column: 1 / 3; grid-row: 1 / 3; } .pv__wire--4 b:nth-child(5) { grid-column: 3 / 5; }
+
+@media (max-width: 1023px) { .proj--feature, .proj--wide { grid-template-columns: 1fr; } .proj--wide .proj__info { order: 0; } }
+@media (max-width: 767px) {
+  .proj-split { grid-template-columns: 1fr; }
+  .proj-split .proj:nth-child(2) { margin-top: 0; }
+  .pv__frame, .proj--wide .pv__frame, .proj--half:nth-child(2) .pv__frame { transform: none; } /* no tilt on phones */
+  .proj--wide .pv__screen { aspect-ratio: 16 / 10; }
+}

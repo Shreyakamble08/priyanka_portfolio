@@ -1,0 +1,24 @@
+.hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding-top: var(--nav-h); overflow: clip; }
+.hero__visual { position: absolute; right: 0; top: 0; width: min(62vw, 900px); height: 100%; z-index: 0; mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); }
+.hero__visual canvas { width: 100% !important; height: 100% !important; }
+.hero__content { position: relative; z-index: 1; display: grid; gap: 28px; padding-block: 64px 96px; }
+.hero__eyebrow { display: flex; align-items: center; gap: 12px; color: var(--ice); }
+.hero__eyebrow i { width: 36px; height: 1px; background: var(--blue); }
+.hero__title { max-width: 11ch; }
+.hero__line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.hero__line > span { display: inline-block; }
+.hero .lead { max-width: 44ch; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+.hero__coords { margin-top: 12px; }
+.hero__scroll { position: absolute; left: var(--pad-x); bottom: 28px; display: flex; align-items: center; gap: 12px; }
+.hero__scroll span { width: 48px; height: 1px; background: linear-gradient(90deg, var(--blue), transparent); animation: slide 2.4s ease-in-out infinite; transform-origin: left; }
+@keyframes slide { 0%,100% { transform: scaleX(0.3); } 50% { transform: scaleX(1); } }
+
+/* Tablet/phone: the visual moves BEHIND/ABOVE the text as a faint backdrop so the hero stays strong without 3D */
+@media (max-width: 899px) {
+  .hero { align-items: flex-end; }
+  .hero__visual { width: 100%; height: 55%; top: 6%; opacity: 0.55; }
+  .hero__content { padding-block: 40px 88px; }
+  .hero__title { max-width: none; }
+  .hero__scroll { display: none; }
+}

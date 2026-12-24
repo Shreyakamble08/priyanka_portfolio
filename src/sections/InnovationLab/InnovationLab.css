@@ -1,0 +1,13 @@
+.lab__grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(28px, 5vw, 80px); align-items: start; }
+.lab__draw { padding: 18px; position: sticky; top: calc(var(--nav-h) + 24px); }
+.bp { width: 100%; height: auto; border-radius: 10px; }
+.bp-gear { transform-box: fill-box; transform-origin: center; }
+.bp-gear--a { animation: rot 60s linear infinite; }
+.bp-gear--b { animation: rot 30s linear infinite reverse; }
+@keyframes rot { to { transform: rotate(360deg); } }
+.lab__cap { margin-top: 12px; text-align: right; }
+.lab__notes { display: grid; gap: 0; counter-reset: note; }
+.lab__note { display: grid; gap: 10px; padding: 28px 0; border-top: 1px solid var(--glass-border); color: var(--text-2); }
+.lab__note b { color: var(--ice); font-weight: 500; }
+.lab__note h3 { color: var(--text); }
+@media (max-width: 899px) { .lab__grid { grid-template-columns: 1fr; } .lab__draw { position: static; } }

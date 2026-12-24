@@ -1,0 +1,6 @@
+.intro { position: fixed; inset: 0; z-index: 300; background: var(--bg); display: grid; place-items: center; }
+.intro__core { position: relative; width: 180px; height: 180px; display: grid; place-items: center; }
+.intro__ring { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 8px rgba(86,133,255,0.7)); }
+.intro__mark { font-family: var(--font-display); font-weight: 700; font-size: 3rem; letter-spacing: -0.06em; }
+.intro__pct { position: absolute; top: calc(100% + 28px); white-space: nowrap; }
+.intro__skip { position: absolute; right: var(--pad-x); bottom: 28px; min-height: 44px; padding: 0 18px; background: none; border: 1px solid var(--glass-border); border-radius: 999px; color: var(--ice); }
