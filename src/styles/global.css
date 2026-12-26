@@ -1,52 +1,155 @@
-@import './tokens.css';
-@import './typography.css';
+@import "./tokens.css";
+@import "./typography.css";
 
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
 body {
-  margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body);
-  line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 /* Atmospheric background: restrained radial light + fine grid, fixed behind everything */
 body::before {
-  content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
   background:
-    radial-gradient(900px 600px at 82% -8%, rgba(59, 130, 246, 0.16), transparent 60%),
-    radial-gradient(700px 500px at -5% 60%, rgba(86, 133, 255, 0.08), transparent 60%),
+    radial-gradient(
+      900px 600px at 82% -8%,
+      rgba(59, 130, 246, 0.16),
+      transparent 60%
+    ),
+    radial-gradient(
+      700px 500px at -5% 60%,
+      rgba(86, 133, 255, 0.08),
+      transparent 60%
+    ),
     linear-gradient(180deg, var(--bg), var(--bg-2) 55%, var(--bg));
 }
 body::after {
-  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.5;
-  background-image: linear-gradient(rgba(151,190,245,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(151,190,245,0.045) 1px, transparent 1px);
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    linear-gradient(rgba(151, 190, 245, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(151, 190, 245, 0.045) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
 }
-img, svg, canvas { max-width: 100%; display: block; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; cursor: pointer; }
-ul { list-style: none; margin: 0; padding: 0; }
-::selection { background: var(--blue); color: #fff; }
-:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; border-radius: 4px; }
+img,
+svg,
+canvas {
+  max-width: 100%;
+  display: block;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+::selection {
+  background: var(--blue);
+  color: #fff;
+}
+:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
 
-.skip-link { position: fixed; left: 12px; top: -60px; z-index: 200; background: var(--blue); color: #fff; padding: 10px 16px; border-radius: 8px; transition: top 0.2s; }
-.skip-link:focus { top: 12px; }
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -60px;
+  z-index: 200;
+  background: var(--blue);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 12px;
+}
 
-.container { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad-x); }
-.section { position: relative; padding-block: clamp(80px, 12vw, 180px); }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--pad-x);
+}
+.section {
+  position: relative;
+  padding-block: clamp(80px, 12vw, 180px);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 
 /* Shared glass surface (also see GlassPanel component) */
 .glass {
-  background: var(--glass); border: 1px solid var(--glass-border); border-radius: 18px;
-  backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
-  box-shadow: inset 0 1px 0 rgba(216, 231, 255, 0.08), 0 24px 60px -30px rgba(0, 0, 0, 0.7);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(216, 231, 255, 0.08),
+    0 24px 60px -30px rgba(0, 0, 0, 0.7);
 }
 
 /* The page-wide light stream (fixed SVG drawn by scroll — see StreamLine.tsx) */
-.stream { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.55; }
-.stream svg { width: 100%; height: 100%; }
+.stream {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.55;
+}
+.stream svg {
+  width: 100%;
+  height: 100%;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }

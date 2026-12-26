@@ -1,24 +1,38 @@
-/* THEME TOKENS — every colour / spacing value used by the site lives here. */
+/* THEME TOKENS — every colour / spacing / font value used by the site lives here. */
 :root {
-  --bg: #030712;
-  --bg-2: #081426;
-  --surface: #0b1930;
-  --elevated: #102746;
-  --glass: rgba(20, 42, 75, 0.52);
-  --glass-border: rgba(151, 190, 245, 0.16);
-  --blue: #5685ff;
-  --electric: #3b82f6;
-  --ice: #a9c9ff;
-  --pale: #d8e7ff;
-  --text: #f4f8ff;
-  --text-2: #a5b3c8;
-  --text-3: #71839f;
+  /* ===== Colors (purple palette) ===== */
+  --bg: #0a0618;              /* deep purple-black background */
+  --bg-2: #140b2e;            /* slightly lighter purple-navy */
+  --surface: #1c1140;         /* purple surface */
+  --elevated: #2a1a5c;        /* elevated purple panel */
+  --glass: rgba(60, 35, 120, 0.45);          /* purple glass tint */
+  --glass-border: rgba(190, 160, 255, 0.18); /* lavender border */
 
-  --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
-  --font-body: 'Inter Variable', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
-  --font-serif: 'Instrument Serif', Georgia, serif; /* accent italics for highlighted words */
+  --blue: #8b5cf6;            /* primary purple (replaces blue) */
+  --electric: #a855f7;        /* electric violet */
+  --ice: #c4b5fd;             /* pale lavender (replaces ice-blue) */
+  --pale: #e9d5ff;            /* very pale lavender */
+  --text: #f5f0ff;            /* near-white with purple tint */
+  --text-2: #b8a8d9;          /* muted lavender */
+  --text-3: #7e6fa8;          /* dim lavender */
 
+  /* ===== Fonts ===== */
+  /* Display → Bricolage Grotesque (loaded in index.html) */
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+
+  /* Body → Fira Sans (loaded in index.html) */
+  --font-body: "Fira Sans", system-ui, -apple-system, sans-serif;
+
+  /* Mono / small labels → PT Sans (loaded in index.html) */
+  --font-mono: "PT Sans", ui-monospace, monospace;
+
+  /* Serif italic accent → Fraunces italic (loaded in index.html) */
+  --font-serif: "Fraunces", "Elsie Swash Caps", Georgia, serif;
+
+  /* Accent (optional) → Quicksand / Zain */
+  --font-accent: "Quicksand", "Zain", sans-serif;
+
+  /* ===== Layout ===== */
   --pad-x: clamp(20px, 5vw, 80px);
   --max: 1320px;
   --nav-h: 72px;

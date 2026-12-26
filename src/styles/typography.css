@@ -1,27 +1,140 @@
 /* TYPOGRAPHY + the "highlight / underline" text treatments you can reuse anywhere. */
-h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.035em; line-height: 0.98; margin: 0; }
-p { margin: 0; }
 
-.display-xl { font-size: clamp(2.8rem, 8.6vw, 8rem); font-weight: 700; letter-spacing: -0.055em; line-height: 0.92; }
-.display-l  { font-size: clamp(2.2rem, 6vw, 5rem); letter-spacing: -0.045em; }
-.display-m  { font-size: clamp(1.6rem, 3.4vw, 2.8rem); letter-spacing: -0.03em; line-height: 1.04; }
-.lead { font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.6; color: var(--text-2); max-width: 56ch; }
-.mono { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+/* Base text on the page uses the body font */
+html,
+body {
+  font-family: var(--font-body);
+}
+
+/* Display font — uses the token so it stays in sync */
+.font-display {
+  font-family: var(--font-display) !important;
+}
+
+.display-xl {
+  font-size: clamp(2.8rem, 8.6vw, 8rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+}
+
+.display-l {
+  font-size: clamp(2.2rem, 6vw, 5rem);
+  letter-spacing: -0.045em;
+}
+
+.display-m {
+  font-size: clamp(1.6rem, 3.4vw, 2.8rem);
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+}
+
+.lead {
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.6;
+  color: var(--text-2);
+  max-width: 56ch;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
 
 /* Serif italic accent word:  <em className="serif">flow</em> */
-.serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: var(--ice); }
-/* Light weight contrast word */
-.thin { font-weight: 300; color: var(--text-2); }
-/* Marker-style highlight:  <span className="hl">word</span> */
-.hl { background: linear-gradient(transparent 58%, rgba(86, 133, 255, 0.45) 58%, rgba(86, 133, 255, 0.45) 92%, transparent 92%); padding: 0 0.12em; color: var(--pale); }
-/* Animated underline: grows on hover/focus (also drawn as a static line so it's not hover-only) */
-.ul { text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
-/* Wavy underline accent */
-.wavy { text-decoration: underline wavy var(--electric); text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
-/* Outline (stroke-only) text */
-.outline { color: transparent; -webkit-text-stroke: 1px var(--ice); }
-/* Gradient text — used sparingly */
-.grad { background: linear-gradient(95deg, var(--pale), var(--blue) 70%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--ice);
+}
 
-.link-ul { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size 0.4s var(--ease), color 0.2s; padding-bottom: 2px; }
-.link-ul:hover, .link-ul:focus-visible { background-size: 100% 2px; color: var(--pale); }
+/* Light weight contrast word */
+.thin {
+  font-weight: 300;
+  color: var(--text-2);
+}
+
+/* Marker-style highlight:  <span className="hl">word</span> */
+.hl {
+  background: linear-gradient(
+    transparent 58%,
+    rgba(86, 133, 255, 0.45) 58%,
+    rgba(86, 133, 255, 0.45) 92%,
+    transparent 92%
+  );
+  padding: 0 0.12em;
+  color: var(--pale);
+}
+
+/* Animated underline */
+.ul {
+  text-decoration: underline;
+  text-decoration-color: var(--blue);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+/* Wavy underline accent */
+.wavy {
+  text-decoration: underline wavy var(--electric);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+/* Outline (stroke-only) text */
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--ice);
+}
+
+/* Gradient text — used sparingly */
+.grad {
+  background: linear-gradient(95deg, var(--pale), var(--blue) 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.link-ul {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px
+    no-repeat;
+  transition:
+    background-size 0.4s var(--ease),
+    color 0.2s;
+  padding-bottom: 2px;
+}
+
+.link-ul:hover,
+.link-ul:focus-visible {
+  background-size: 100% 2px;
+  color: var(--pale);
+}
+
+/* ===== Optional helpers for the new fonts ===== */
+.font-accent {
+  font-family: var(--font-accent);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
