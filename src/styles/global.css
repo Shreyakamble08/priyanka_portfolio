@@ -105,7 +105,7 @@ ul {
 }
 .section {
   position: relative;
-  padding-block: clamp(80px, 12vw, 180px);
+  padding-block: clamp(65px, 9vw, 140px);
 }
 .sr-only {
   position: absolute;
