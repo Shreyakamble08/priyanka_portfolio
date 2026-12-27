@@ -10,7 +10,6 @@ import { About } from "./sections/About";
 import { Work, CaseLayer } from "./sections/Work";
 import { Process } from "./sections/Process";
 import { Skills } from "./sections/Skills";
-import { Playground } from "./sections/Playground";
 import { Journey } from "./sections/Journey";
 import { Contact, Footer } from "./sections/Contact";
 import type { Project } from "./data/projects";
@@ -58,7 +57,7 @@ export default function App() {
         <motion.div className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-blue-hi shadow-[0_0_12px_#65A5FF]" style={{ scaleX: scrollYProgress }} />
         <Nav />
         <main className="overflow-x-clip" inert={!done}>
-          <Hero ready={done} /><About /><Work open={open} setOpen={setOpen} /><Process /><Skills /><Playground /><Journey /><Contact />
+          <Hero ready={done} /><About /><Work open={open} setOpen={setOpen} /><Process /><Skills /><Journey /><Contact />
         </main>
         <Footer />
       </div>

@@ -37,10 +37,7 @@ export const skills = [
     group: "Design Systems",
     items: ["Components", "Design tokens", "Reusable patterns", "Consistency"],
   },
-  {
-    group: "Tools",
-    items: ["Figma", "FigJam", "Photoshop", "Illustrator", "After Effects"],
-  },
+   { group: "Tools", items: ["Figma", "FigJam", "Photoshop", "Illustrator", "After Effects", "Framer", "Miro", "Notion"] },
 ];
 
 export const process = [

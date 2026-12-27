@@ -14,7 +14,7 @@ import { blip, goTo, setSound } from "../hooks";
 
 import "./nav.css";
 
-export const links = ["about", "work", "process", "playground", "contact"];
+export const links = ["about", "work", "process", "skills", "contact"];
 
 export function Nav() {
   const [active, setActive] = useState("");
