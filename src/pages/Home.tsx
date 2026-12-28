@@ -11,7 +11,7 @@ import { SignaturePlate } from '../components/motion/SignaturePlate'
 export default function Home() {
   return (
     <>
-      <Hero />
+      <Hero ready={true} />
       <About compact />
       <Journey compact />
       <Projects compact />
