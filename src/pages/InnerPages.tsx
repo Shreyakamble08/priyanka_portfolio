@@ -2,7 +2,6 @@ import { PageHeader } from '../components/ui/PageHeader'
 import { About } from '../sections/About/About'
 import { Journey } from '../sections/Journey/Journey'
 import { Projects } from '../sections/Projects/Projects'
-import { Skills } from '../sections/Skills/Skills'
 import { InnovationLab } from '../sections/InnovationLab/InnovationLab'
 import { Contact } from '../sections/Contact/Contact'
 import { Link } from 'react-router-dom'
@@ -19,9 +18,6 @@ export function JourneyPage() {
 }
 export function ProjectsPage() {
   return (<><PageHeader index="04" label="Projects" title={<>Selected <em className="serif">work</em></>} lead="Four completed projects." /><Projects /></>)
-}
-export function SkillsPage() {
-  return (<><PageHeader index="05" label="Skills" title={<>Technical <span className="wavy">index</span></>} lead="Grouped by what they’re used for — no percentages." /><Skills /></>)
 }
 export function LabPage() {
   return (<><PageHeader index="06" label="Innovation Lab" title={<>Beyond <span className="outline">code</span></>} lead="Interests, experiments and things I’m learning outside project work." /><InnovationLab /></>)
